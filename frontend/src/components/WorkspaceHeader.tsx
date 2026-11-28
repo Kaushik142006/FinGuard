@@ -39,6 +39,11 @@ export const WorkspaceHeader: React.FC<HeaderProps> = ({
       desc: 'Persistent case records, investigator determinations (Suspicious/Legitimate), and PDF export.',
       step: 'Step 4',
     },
+    tab5: {
+      title: 'Tab 5 — Batch Transaction Screening',
+      desc: 'Upload an Excel or CSV file, screen every transaction through Random Forest + Rule Engine, and download Excel & PDF reports.',
+      step: 'Step 5',
+    },
   };
 
   const current = meta[activeTab];

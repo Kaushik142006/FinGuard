@@ -7,6 +7,7 @@ import { Tab1Monitoring } from './components/Tab1Monitoring';
 import { Tab2Network } from './components/Tab2Network';
 import { Tab3Investigation } from './components/Tab3Investigation';
 import { Tab4CaseManagement } from './components/Tab4CaseManagement';
+import { Tab5BatchScreening } from './components/Tab5BatchScreening';
 import { TransactionPayload, AssessmentResponse } from './types';
 import { fetchHealth } from './api/client';
 
@@ -135,6 +136,10 @@ export function App() {
             <Tab4CaseManagement
               initialCaseId={targetCaseId}
             />
+          </div>}
+
+          {visitedTabs.has('tab5') && <div className={activeTab === 'tab5' ? '' : 'hidden'}>
+            <Tab5BatchScreening />
           </div>}
         </main>
       </div>

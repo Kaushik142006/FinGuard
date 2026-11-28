@@ -1,156 +1,251 @@
-# 🛡️ FinGuard — Agentic Financial Risk & Investigation System
+# FinGuard
 
-![Status](https://img.shields.io/badge/Status-In%20Development-blue?style=flat-square)
-![Domain](https://img.shields.io/badge/Domain-FinTech%20%7C%20AML%20%7C%20Fraud%20Detection-0A66C2?style=flat-square)
-![Architecture](https://img.shields.io/badge/Architecture-Multi--Agent%20AI-8A2BE2?style=flat-square)
-![Human-in-the-Loop](https://img.shields.io/badge/Governance-Human--in--the--Loop-2EA44F?style=flat-square)
+**Agentic Financial Risk and Investigation System**
 
-**FinGuard** is an intelligent financial risk monitoring, suspicious transaction detection, and agentic investigation platform designed for banks, fintechs, payment service providers, and Anti-Money Laundering (AML) compliance teams.
+FinGuard is a full-stack financial crime investigation platform that combines transaction monitoring, machine-learning risk assessment, network analysis, evidence-based investigation, and human-reviewed case management.
 
-By combining transaction intelligence, predictive risk assessment, financial network analysis, and coordinated AI investigation agents, FinGuard transforms fragmented transaction data into structured, explainable, and actionable financial intelligence.
+The system is designed as a decision-support tool for AML, fraud, and financial compliance teams. It does not make final accusations or execute enforcement actions automatically.
 
----
+## Features
 
-## 📋 Table of Contents
+- **Transaction monitoring** — assess individual transactions with Random Forest, Isolation Forest, and rule-based detection.
+- **Explainable risk scores** — combine detector outputs into a unified 0–100 risk score and risk level.
+- **Financial network investigation** — explore connected accounts, fund flows, circular transfers, intermediaries, and mule-account patterns.
+- **Evidence assembly** — correlate transactions and suspicious sequences into a structured investigation timeline.
+- **AI-assisted analysis** — use AI Defender to explain results and summarize evidence with the local Ollama model `gemma3:1b`.
+- **Case management** — create cases, record investigator decisions, inspect history, and generate PDF reports.
+- **Interactive dashboard** — monitor transaction volume, risk distribution, decisions, and recent cases from a React workspace.
 
-- [The Problem](#-the-problem)
-- [Core Capabilities](#-core-capabilities)
-- [Multi-Agent Investigation Architecture](#-multi-agent-investigation-architecture)
-- [Who Is FinGuard For?](#-who-is-finguard-for)
-- [Key Benefits](#-key-benefits)
-- [Functional Boundaries & Governance](#️-functional-boundaries--governance)
-- [Getting Started](#-getting-started)
-- [License](#-license)
+## Workspace
 
----
+| Section | Purpose |
+| --- | --- |
+| **Overview** | System statistics, transaction activity, risk distribution, and recent cases |
+| **Transaction Monitoring** | Submit transactions, upload history, and review detector results |
+| **Global Network Investigation** | Explore account relationships and suspicious network patterns |
+| **Investigation Engine** | Build evidence, timelines, and suspicious sequences for a transaction |
+| **Case Management** | Maintain case records, decisions, comments, and PDF reports |
 
-## 🔍 The Problem
-
-Financial institutions process massive transaction volumes daily, making it increasingly difficult to detect fraud, money laundering, and coordinated financial crime. Traditional monitoring systems struggle with:
-
-- **High Transaction Volumes:** Manual review cannot scale with modern transaction throughput.
-- **Hidden Suspicious Networks:** Illicit funds often move through layers of intermediaries, mule accounts, and multiple institutions.
-- **Complex Crime Patterns:** Smurfing (multiple small transactions), rapid transfers, and circular fund flows easily evade static rule-based thresholds.
-- **Fragmented Information:** Transaction logs, customer profiles, and historical alerts are often siloed across disconnected systems.
-- **High False Positives & Delays:** Legacy systems overwhelm analysts with false alerts and lack the broader context needed for fast, accurate triage.
-
----
-
-## 🚀 Core Capabilities
-
-FinGuard unifies financial crime monitoring and investigation into six core pillars:
-
-### 1. Intelligent Transaction Monitoring
-Continuously analyzes financial transaction records to detect behavioural anomalies beyond simple amount thresholds—including sudden behavioural shifts, rapid fund movements, structuring (multiple small transfers in short windows), unusual account-to-account flows, and repeated transfers between connected accounts.
-
-### 2. Explainable Financial Risk Assessment
-Evaluates transactions and accounts to produce **transaction risk scores**, **account-level risk indicators**, **suspicious activity classifications**, and **prioritized alerts**—each backed by clear, explainable contributing factors.
-
-### 3. Suspicious Financial Network Detection
-Uncovers hidden multi-account relationships and money-movement topologies using interactive financial network visualizations. Detects:
-- Multiple accounts funneling funds to a common destination
-- Circular fund transfers and layering patterns
-- Rapid transfers across multiple intermediaries
-- Potential mule-account networks and anomalous clusters
-
-### 4. Intelligent Investigation & Context Assembly
-Moves beyond isolated alerts by automatically assembling the full investigative context: triggering transactions, prior and subsequent activity, connected accounts, behavioural shifts, and supporting or contradicting evidence. Clearly distinguishes between **confirmed facts**, **detected patterns**, **risk indicators**, and **potential explanations**.
-
-### 5. Investigation Reports & Case Management
-Provides a centralized, auditable case-management workspace containing case IDs, statuses, priorities, transaction timelines, interactive network graphs, evidence logs, investigator comments, decisions, and automated professional investigation reports.
-
-### 6. AI-Assisted Financial Investigation (Natural Language)
-Equips analysts with an evidence-grounded natural language assistant to query transaction data and case records directly:
-> - *"Why was this transaction flagged?"*
-> - *"Show all accounts connected to this account."*
-> - *"Explain the financial relationship between these two accounts."*
-> - *"Identify possible circular fund-transfer patterns during this period."*
-> - *"Prepare an investigation summary for this case."*
-
----
-
-## 🤖 Multi-Agent Investigation Architecture
-
-Rather than relying on isolated chatbots, FinGuard orchestrates **six specialized AI agents** that collaborate across the end-to-end investigation lifecycle:
+## How It Works
 
 ```mermaid
 flowchart LR
-    A[Transaction Data] --> B[1. Risk Detection Agent]
-    B --> C[2. Transaction Analyst Agent]
-    B --> D[3. Network Investigator Agent]
-    C --> E[4. Investigation & Evidence Agent]
-    D --> E
-    E --> F[5. Report Generation Agent]
-    F --> G[6. Human Review Agent]
-    G --> H((Authorized Human Decision))
+    T[Transaction and Account History] --> RF[Random Forest]
+    T --> IF[Isolation Forest]
+    T --> RE[Rule Engine]
+    RF --> U[Unified Risk Assessment]
+    IF --> U
+    RE --> U
+    U --> N[Network Analysis]
+    U --> E[Evidence and Timeline]
+    N --> E
+    E --> C[Human-Reviewed Case]
+    C --> R[PDF Investigation Report]
 ```
 
-| Agent | Role & Responsibility |
-| :--- | :--- |
-| **1. Risk Detection Agent** | Identifies potentially suspicious transactions and retrieves associated risk scores and indicators. |
-| **2. Transaction Analyst Agent** | Analyzes transaction histories, frequency, amounts, timing, and historical behavioural deviations. |
-| **3. Network Investigator Agent** | Maps account-to-account relationships and uncovers hidden rings, layering, and mule networks. |
-| **4. Investigation & Evidence Agent** | Correlates findings across agents, compiles evidence, and organizes structured case records. |
-| **5. Report Generation Agent** | Synthesizes findings into structured case summaries and formal financial investigation reports. |
-| **6. Human Review Agent** | Facilitates analyst review, decision logging, case escalation, and auditable case closure. |
+For each transaction, FinGuard gathers:
 
----
+1. A supervised ML risk score from the Random Forest model.
+2. An anomaly score from the per-user Isolation Forest model.
+3. Risk indicators from the rule engine.
+4. A unified assessment produced from the three detector outputs.
+5. A linked network, evidence, and case-management record for further investigation.
 
-## 👥 Who Is FinGuard For?
+## Technology Stack
 
-- **Organizations:** Banks, Fintech Companies, Payment Service Providers (PSPs), NBFCs, AML Compliance Departments, Financial Crime & Fraud Prevention Teams.
-- **Professionals:** AML Analysts, Fraud Investigation Analysts, Financial Crime Investigators, Compliance Officers, Transaction Monitoring Analysts, Financial Risk Analysts, and Internal Audit Teams.
+### Backend
 
----
+- Python
+- FastAPI
+- Pandas and NumPy
+- scikit-learn
+- Joblib
+- LangChain and LangGraph
+- Ollama
+- ReportLab
 
-## 💡 Key Benefits
+### Frontend
 
-- **Reduced Manual Workload:** Automates data gathering, timeline assembly, and network mapping.
-- **Earlier Risk Detection:** Spots subtle behavioural anomalies and multi-hop patterns faster.
-- **Explainable Intelligence:** Eliminates black-box alerts with transparent, evidence-backed reasoning.
-- **Better Prioritization:** Helps compliance teams focus immediately on high-risk, high-evidence cases.
-- **Faster Documentation:** Generates audit-ready investigation reports in a centralized workspace.
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React
 
----
+## Project Structure
 
-## ⚖️ Functional Boundaries & Governance
+```text
+my_ds/
+├── server.py                         # FastAPI application and API routes
+├── main.py                           # Core monitoring, investigation, and case workflows
+├── unified_result.py                 # Random Forest, rule, and combined assessments
+├── synchronizer.py                   # Active user and Isolation Forest management
+├── network_ananlysis.py              # Transaction history analysis
+├── tab_2_global_network_investigation.py
+├── tab_3_investigation_engine.py
+├── Tab_4_case_management.py
+├── ai_defender.py                    # Ollama/LangGraph investigation assistant
+├── pdf_generator.py                  # PDF report generation
+├── models/                           # Saved ML artifacts
+├── dataset/                          # Transaction and account-history datasets
+├── cases/                            # Stored case records
+└── frontend/                         # React and TypeScript interface
+```
 
-FinGuard is strictly designed as an **investigation and decision-support platform**:
-- **No Automated Accusations:** A high-risk score indicates that further review is warranted—not that wrongdoing or criminal activity has been established.
-- **No Autonomous Enforcement:** FinGuard does **not** independently freeze accounts, block transactions, accuse customers, or issue regulatory filings.
-- **Human-in-the-Loop:** All consequential compliance and enforcement decisions remain strictly under the authority of qualified human investigators.
+## Prerequisites
 
----
+- Python 3.11 or later
+- Node.js 20 or later
+- npm
+- Ollama, if AI-assisted explanations are required
 
-## 🛠️ Getting Started
-
-> *Note: Update the sections below with your specific tech stack, environment variables, and run commands as development progresses.*
-
-### Prerequisites
-- `[e.g., Python 3.11+ / Node.js 20+]`
-- `[e.g., PostgreSQL / Neo4j / Vector DB]`
-- `[e.g., LLM API Key]`
-
-### Installation
+Required Ollama model:
 
 ```bash
-# Clone the repository
-git clone https://github.com/<your-username>/finguard.git
-cd finguard
-
-# Install dependencies
-# pip install -r requirements.txt  (or npm install)
-
-# Configure environment variables
-cp .env.example .env
-
-# Run the application
-# python main.py  (or npm run dev)
+ollama pull gemma3:1b
 ```
 
----
+## Installation
 
-## 📄 License
+### 1. Clone the repository
 
-This project is licensed under the `[MIT / Apache 2.0 / Proprietary]` License — see the [LICENSE](LICENSE) file for details.#   F i n G u a r d  
- 
+```bash
+git clone https://github.com/<your-username>/<your-repository>.git
+cd <your-repository>
+```
+
+### 2. Set up the Python environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Activate the environment on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the backend and model dependencies:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install fastapi uvicorn numpy pandas joblib scikit-learn openpyxl
+python -m pip install langchain langchain-core langgraph langchain-ollama reportlab python-multipart
+python -m pip install -r requirements-models.txt
+```
+
+### 3. Set up the frontend
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+## Running the Application
+
+Start Ollama in a separate terminal:
+
+```bash
+ollama serve
+```
+
+Start the FastAPI backend from the repository root:
+
+```bash
+python -m uvicorn server:app --host 127.0.0.1 --port 8000
+```
+
+The backend and API documentation are available at:
+
+- Application API: `http://127.0.0.1:8000`
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- ReDoc: `http://127.0.0.1:8000/redoc`
+
+Start the React frontend in another terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open the local address printed by Vite, normally `http://localhost:5173`.
+
+## Data
+
+The repository includes these example datasets:
+
+| File | Use |
+| --- | --- |
+| `dataset/Fraud.csv` | Global transaction and network investigation |
+| `dataset/tab2_test_ds.csv` | Network investigation tests and exploration |
+| `dataset/user_history.xlsx` | Active user's transaction history |
+| `cases/finguard_cases.json` | Persisted case records |
+
+You can replace or upload transaction history through the application where supported. Custom data should use the transaction fields expected by the detector, including transaction type, amount, originating account, destination account, and available balance fields.
+
+## API Overview
+
+The FastAPI adapter exposes routes for system health, overview statistics, risk assessment, network investigation, AI chat, case management, and report generation.
+
+```text
+GET  /api/health
+GET  /api/overview
+POST /api/tab1/upload-history
+POST /api/tab1/assess-transaction
+POST /api/tab1/ai-defender-chat
+GET  /api/tab2/account-explore
+GET  /api/tab2/circular-transfers
+GET  /api/tab2/multi-intermediary
+GET  /api/tab2/mule-accounts
+POST /api/tab3/investigate
+POST /api/tab4/create-case
+GET  /api/tab4/dashboard
+GET  /api/tab4/cases/{case_id}
+POST /api/tab4/cases/{case_id}/decision
+GET  /api/tab4/cases/{case_id}/report/pdf
+```
+
+Use Swagger UI for the complete route list and request schemas.
+
+## Responsible Use
+
+FinGuard provides investigative leads and supporting evidence. A high risk score is not proof of fraud or other criminal activity.
+
+Human reviewers remain responsible for:
+
+- Validating model outputs and source records.
+- Investigating findings and contradictory evidence.
+- Recording case decisions.
+- Determining whether accounts or transactions should be escalated or reported.
+- Using the system consistently with applicable AML and data-protection requirements.
+
+The application does not independently freeze accounts, block transactions, generate regulatory filings, or accuse customers.
+
+## Development Commands
+
+Backend:
+
+```bash
+python -m uvicorn server:app --reload --host 127.0.0.1 --port 8000
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm run dev
+npm run build
+npm run lint
+```
+
+## License
+
+No license is currently specified in this repository. Add a license file and update this section before distributing or deploying the project.

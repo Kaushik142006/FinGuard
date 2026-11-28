@@ -9,10 +9,11 @@ import {
   Home,
   CheckCircle2,
   ExternalLink,
-  ChevronRight
+  ChevronRight,
+  Layers
 } from 'lucide-react';
 
-export type TabId = 'overview' | 'tab1' | 'tab2' | 'tab3' | 'tab4';
+export type TabId = 'overview' | 'tab1' | 'tab2' | 'tab3' | 'tab4' | 'tab5';
 
 interface SidebarProps {
   activeTab: TabId;
@@ -70,6 +71,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: <FolderArchive className="w-5 h-5" />,
       badge: casesCount > 0 ? casesCount : undefined,
       badgeColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+    },
+    {
+      id: 'tab5',
+      label: 'Batch Screening',
+      sublabel: 'Bulk Upload & Reports',
+      icon: <Layers className="w-5 h-5" />,
     },
   ];
 

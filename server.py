@@ -632,7 +632,115 @@ def get_case_pdf_report(case_id: str):
 
 
 # ---------------------------------------------------------------------------
-# 6. STATIC ASSETS & REACT SINGLE PAGE APPLICATION (SPA)
+# 6. TAB 5: BATCH TRANSACTION SCREENING
+# ---------------------------------------------------------------------------
+# New import — added below existing imports to avoid circular dependency issues.
+# tab5_batch_screening and tab5_pdf_report are new files that do NOT modify
+# any existing module.
+import tab5_batch_screening as t5
+from tab5_pdf_report import generate_batch_pdf
+
+# In-memory store for batch results so the PDF endpoint can re-use them
+# without requiring the client to re-upload the file.
+_BATCH_SESSION: dict = {}
+
+
+@app.post("/api/tab5/batch-screen")
+async def batch_screen_transactions(file: UploadFile = File(...)):
+    """
+    Accepts an Excel or CSV file, validates it, calculates missing balance
+    columns, processes every transaction through Random Forest + Rule Engine,
+    and returns the structured results with a session key for follow-up downloads.
+    """
+    filename = file.filename or ""
+    suffix = Path(filename).suffix.lower()
+    if suffix not in (".csv", ".xlsx", ".xls"):
+        raise HTTPException(
+            status_code=400,
+            detail="Only CSV or Excel files (.csv, .xlsx, .xls) are accepted."
+        )
+
+    file_bytes = await file.read()
+    if not file_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+
+    try:
+        results, summary, excel_bytes = t5.run_batch_screening(
+            file_bytes=file_bytes,
+            filename=filename,
+            user_history_path=str(USER_HISTORY_PATH),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Batch processing failed: {str(exc)}"
+        )
+
+    # Store session so PDF and Excel can be re-generated without re-upload
+    session_id = str(uuid.uuid4())
+    _BATCH_SESSION[session_id] = {
+        "results": results,
+        "summary": summary,
+        "excel_bytes": excel_bytes,
+        "filename": filename,
+    }
+
+    return safe_json({
+        "session_id": session_id,
+        "summary": summary,
+        "results": results,
+    })
+
+
+@app.get("/api/tab5/download-excel/{session_id}")
+def download_batch_excel(session_id: str):
+    """Returns the pre-generated Excel report for the given batch session."""
+    session = _BATCH_SESSION.get(session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Batch session not found. Please re-upload the file.")
+
+    original_name = Path(session["filename"]).stem
+    output_filename = f"FinGuard_Batch_Screening_{original_name}.xlsx"
+
+    return Response(
+        content=session["excel_bytes"],
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{output_filename}"'},
+    )
+
+
+@app.get("/api/tab5/download-pdf/{session_id}")
+def download_batch_pdf(session_id: str):
+    """Generates and returns the professional PDF report for the given batch session."""
+    session = _BATCH_SESSION.get(session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Batch session not found. Please re-upload the file.")
+
+    try:
+        pdf_bytes = generate_batch_pdf(
+            results=session["results"],
+            summary=session["summary"],
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"PDF generation failed: {str(exc)}"
+        )
+
+    original_name = Path(session["filename"]).stem
+    output_filename = f"FinGuard_Batch_Screening_Report_{original_name}.pdf"
+
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{output_filename}"'},
+    )
+
+
+# ---------------------------------------------------------------------------
+# 7. STATIC ASSETS & REACT SINGLE PAGE APPLICATION (SPA)
 # ---------------------------------------------------------------------------
 from fastapi.staticfiles import StaticFiles
 

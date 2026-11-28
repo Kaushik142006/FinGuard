@@ -178,3 +178,26 @@ export async function fetchCaseTextReport(caseId: string): Promise<{ case_id: st
 export function getCasePdfUrl(caseId: string): string {
   return `${API_BASE}/tab4/cases/${encodeURIComponent(caseId)}/report/pdf`;
 }
+
+// Tab 5 API — Batch Transaction Screening
+export async function batchScreenTransactions(file: File): Promise<any> {
+  const formData = new FormData();
+  formData.append('file', file);
+  const res = await fetch(`${API_BASE}/tab5/batch-screen`, {
+    method: 'POST',
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Batch screening failed' }));
+    throw new Error(err.detail || 'Batch screening failed');
+  }
+  return res.json();
+}
+
+export function getBatchExcelUrl(sessionId: string): string {
+  return `${API_BASE}/tab5/download-excel/${encodeURIComponent(sessionId)}`;
+}
+
+export function getBatchPdfUrl(sessionId: string): string {
+  return `${API_BASE}/tab5/download-pdf/${encodeURIComponent(sessionId)}`;
+}
