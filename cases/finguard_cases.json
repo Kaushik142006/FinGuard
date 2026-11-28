@@ -1,0 +1,140 @@
+{
+  "FG-2026-0001": {
+    "case_id": "FG-2026-0001",
+    "created_at": "2026-11-27T20:07:46",
+    "decision": "Suspicious",
+    "decision_recorded_at": "2026-11-27T20:07:46",
+    "summary": {
+      "triggering_sender": "C1000009",
+      "triggering_destination": "C9000013",
+      "triggering_amount": 3380.97,
+      "triggering_type": "CASH_IN",
+      "triggering_step": 1,
+      "risk_score": 1.75,
+      "risk_level": "LOW",
+      "connected_accounts": [],
+      "suspicious_patterns": 0
+    },
+    "investigation": {
+      "triggering_transaction": [
+        {
+          "step": 1,
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "unified_risk_score": 1.75,
+          "unified_risk_level": "LOW",
+          "random_forest_result": {
+            "risk_score": 0.0,
+            "prediction": "USUAL"
+          },
+          "isolation_forest_result": {
+            "risk_score": 5.26,
+            "prediction": "USUAL"
+          },
+          "rule_engine_result": {
+            "risk_score": 0.0,
+            "risk_level": "LOW",
+            "prediction": "USUAL",
+            "triggered_rules": []
+          }
+        }
+      ],
+      "associated_activity": [],
+      "connected_accounts": [],
+      "suspicious_sequences": [],
+      "evidence": [
+        {
+          "step": 1,
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "evidence_category": "Triggering Transaction",
+          "reason": "Initial transaction flagged by unified risk engine for investigation"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "transaction": "C1000009 \u2192 C9000013",
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "event": "Triggering transfer: C1000009 -> C9000013",
+          "evidence_category": "Triggering Transaction"
+        }
+      ],
+      "evidence_classification": {
+        "confirmed_facts": {
+          "transaction_records": [
+            {
+              "step": 1,
+              "nameorig": "C1000009",
+              "namedest": "C9000013",
+              "amount": 3380.97,
+              "type": "CASH_IN",
+              "evidence_category": "Triggering Transaction",
+              "reason": "Initial transaction flagged by unified risk engine for investigation"
+            }
+          ],
+          "account_ids": [
+            "C1000009",
+            "C9000013"
+          ],
+          "transaction_amounts": {
+            "triggering_amount": 3380.97,
+            "total_associated_amount": 0.0,
+            "total_evidence_amount": 3380.97
+          },
+          "transaction_steps": [
+            1
+          ]
+        },
+        "detected_patterns": {
+          "rapid_fund_forwarding": [],
+          "multiple_incoming_transfers": [],
+          "fund_splitting": [],
+          "repeated_transfers": [],
+          "all_patterns": []
+        },
+        "risk_indicators": {
+          "unified_risk_score": 1.75,
+          "unified_risk_level": "LOW",
+          "random_forest_prediction": {
+            "risk_score": 0.0,
+            "prediction": "USUAL"
+          },
+          "isolation_forest_prediction": {
+            "risk_score": 5.26,
+            "prediction": "USUAL"
+          },
+          "rule_engine_result": {
+            "risk_score": 0.0,
+            "risk_level": "LOW",
+            "prediction": "USUAL",
+            "triggered_rules": []
+          }
+        },
+        "missing_investigation_information": [
+          "Destination account C9000013 has no prior historical transaction records in Fraud.csv.",
+          "Sender account C1000009 has no prior historical transaction records in Fraud.csv."
+        ],
+        "supporting_evidence": [
+          {
+            "step": 1,
+            "nameorig": "C1000009",
+            "namedest": "C9000013",
+            "amount": 3380.97,
+            "type": "CASH_IN",
+            "evidence_category": "Triggering Transaction",
+            "reason": "Initial transaction flagged by unified risk engine for investigation"
+          }
+        ],
+        "contradicting_evidence": []
+      }
+    }
+  }
+}
