@@ -14,7 +14,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 # 1. INITIALIZE MODEL
 
 model = init_chat_model(
-    model="qwen3:4b",
+    model="gemma3:1b",
     model_provider="ollama",
     temperature=0.1
 )

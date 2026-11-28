@@ -326,3 +326,16 @@ if __name__ == "__main__":
             print("AI Defender session skipped.")
     except (EOFError, KeyboardInterrupt):
         print("\nSession terminated.")
+
+
+
+
+
+
+
+# 1. Start the FastAPI backend
+# python -m uvicorn server:app --host 127.0.0.1 --port 8000
+
+# 2. (Optional) Run the Vite dev server
+# cd frontend
+# npm.cmd run dev -- --host 127.0.0.1 --port 5173

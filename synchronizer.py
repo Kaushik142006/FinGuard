@@ -1,8 +1,9 @@
-import os
-import sys
+import hashlib
 import json
+import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 import joblib
 import numpy as np
@@ -31,11 +32,48 @@ def get_saved_user_id():
         return None
 
 
-def save_user_id(user_id):
-    """Save the successfully trained user ID to persistent state file."""
+def get_history_fingerprint(user_history=DATASET_EXCEL_PATH):
+    """Return a content fingerprint for the history used to train ML2."""
+    if isinstance(user_history, (str, Path)):
+        history_path = Path(user_history)
+        if not history_path.exists():
+            raise FileNotFoundError(f"User history file not found: {history_path}")
+        digest = hashlib.sha256()
+        with history_path.open("rb") as history_file:
+            for chunk in iter(lambda: history_file.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+    if isinstance(user_history, pd.DataFrame):
+        digest = hashlib.sha256()
+        digest.update(pd.util.hash_pandas_object(user_history, index=True).values.tobytes())
+        digest.update(repr(tuple(user_history.columns)).encode("utf-8"))
+        return digest.hexdigest()
+    raise ValueError("user_history must be a file path (str/Path) or a pandas DataFrame.")
+
+
+def get_saved_history_fingerprint():
+    """Read the history fingerprint associated with the saved ML2 model."""
+    if not STATE_FILE.exists():
+        return None
+    try:
+        with STATE_FILE.open("r", encoding="utf-8") as state_file:
+            return json.load(state_file).get("history_fingerprint")
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def save_user_id(user_id, history_fingerprint):
+    """Save the user ID and history fingerprint associated with the trained model."""
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump({"user_id": str(user_id)}, f, indent=2)
+    with STATE_FILE.open("w", encoding="utf-8") as state_file:
+        json.dump(
+            {
+                "user_id": str(user_id),
+                "history_fingerprint": history_fingerprint,
+            },
+            state_file,
+            indent=2,
+        )
 
 
 def prepare_user_history_file(user_history):
@@ -89,7 +127,15 @@ def trigger_ml2_training(user_id, user_history):
     print("[Synchronizer] ML2 retraining finished successfully.")
 
     # 3. Update persistent state file only upon success
-    save_user_id(user_id)
+    save_user_id(user_id, get_history_fingerprint(user_history))
+
+
+def retrain_ml2_model(user_id, user_history):
+    """Train ML2 on the supplied history and refresh the in-memory model cache."""
+    global _CACHED_USER_ID
+    trigger_ml2_training(user_id, user_history)
+    load_ml2_model()
+    _CACHED_USER_ID = str(user_id)
 
 
 def load_ml2_model():
@@ -201,23 +247,27 @@ def get_ml2_score(user_id, new_transaction, user_history):
     global _CACHED_ML2, _CACHED_USER_ID
 
     saved_user_id = get_saved_user_id()
+    current_history_fingerprint = get_history_fingerprint(user_history)
+    saved_history_fingerprint = get_saved_history_fingerprint()
     need_retrain = False
 
     # Check conditions for retraining:
     # 1. Missing model artifact
     # 2. No previously saved user
     # 3. Incoming user_id != saved user_id
+    # 4. The active user history has changed since training
     if not ML2_MODEL_PATH.exists():
         need_retrain = True
     elif saved_user_id is None:
         need_retrain = True
     elif str(saved_user_id) != str(user_id):
         need_retrain = True
+    elif saved_history_fingerprint != current_history_fingerprint:
+        need_retrain = True
 
     if need_retrain:
-        trigger_ml2_training(user_id, user_history)
-        ml2_bundle = load_ml2_model()
-        _CACHED_USER_ID = str(user_id)
+        retrain_ml2_model(user_id, user_history)
+        ml2_bundle = _CACHED_ML2
     else:
         # Reuse existing model
         if _CACHED_ML2 is None or _CACHED_USER_ID != str(user_id):

@@ -1,5 +1,7 @@
 # tab_2_global_network_investigation.py
 
+from functools import lru_cache
+
 import pandas as pd
 
 
@@ -242,6 +244,7 @@ def multi_intermediary_fund_tracking(start_account, target_account):
 # FEATURE 4: POTENTIAL MULE ACCOUNT DETECTION
 # ==========================================================
 
+@lru_cache(maxsize=4)
 def potential_mule_account_detection(
     minimum_incoming_amount,
     time_window_steps=1

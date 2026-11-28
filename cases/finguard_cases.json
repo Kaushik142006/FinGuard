@@ -136,5 +136,2147 @@
         "contradicting_evidence": []
       }
     }
+  },
+  "FG-2026-0002": {
+    "case_id": "FG-2026-0002",
+    "created_at": "2026-11-28T13:10:28",
+    "decision": "Suspicious",
+    "decision_recorded_at": "2026-11-28T13:10:28",
+    "summary": {
+      "triggering_sender": "C1000009",
+      "triggering_destination": "C9000013",
+      "triggering_amount": 3380.97,
+      "triggering_type": "CASH_IN",
+      "triggering_step": 1,
+      "risk_score": 1.75,
+      "risk_level": "LOW",
+      "connected_accounts": [],
+      "suspicious_patterns": 0
+    },
+    "investigation": {
+      "triggering_transaction": [
+        {
+          "step": 1,
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "unified_risk_score": 1.75,
+          "unified_risk_level": "LOW",
+          "random_forest_result": {
+            "risk_score": 0.0,
+            "prediction": "USUAL"
+          },
+          "isolation_forest_result": {
+            "risk_score": 5.26,
+            "prediction": "USUAL"
+          },
+          "rule_engine_result": {
+            "risk_score": 0.0,
+            "risk_level": "LOW",
+            "prediction": "USUAL",
+            "triggered_rules": []
+          }
+        }
+      ],
+      "associated_activity": [],
+      "connected_accounts": [],
+      "suspicious_sequences": [],
+      "evidence": [
+        {
+          "step": 1,
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "evidence_category": "Triggering Transaction",
+          "reason": "Initial transaction flagged by unified risk engine for investigation"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "transaction": "C1000009 \u2192 C9000013",
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "event": "Triggering transfer: C1000009 -> C9000013",
+          "evidence_category": "Triggering Transaction"
+        }
+      ],
+      "evidence_classification": {
+        "confirmed_facts": {
+          "transaction_records": [
+            {
+              "step": 1,
+              "nameorig": "C1000009",
+              "namedest": "C9000013",
+              "amount": 3380.97,
+              "type": "CASH_IN",
+              "evidence_category": "Triggering Transaction",
+              "reason": "Initial transaction flagged by unified risk engine for investigation"
+            }
+          ],
+          "account_ids": [
+            "C1000009",
+            "C9000013"
+          ],
+          "transaction_amounts": {
+            "triggering_amount": 3380.97,
+            "total_associated_amount": 0.0,
+            "total_evidence_amount": 3380.97
+          },
+          "transaction_steps": [
+            1
+          ]
+        },
+        "detected_patterns": {
+          "rapid_fund_forwarding": [],
+          "multiple_incoming_transfers": [],
+          "fund_splitting": [],
+          "repeated_transfers": [],
+          "all_patterns": []
+        },
+        "risk_indicators": {
+          "unified_risk_score": 1.75,
+          "unified_risk_level": "LOW",
+          "random_forest_prediction": {
+            "risk_score": 0.0,
+            "prediction": "USUAL"
+          },
+          "isolation_forest_prediction": {
+            "risk_score": 5.26,
+            "prediction": "USUAL"
+          },
+          "rule_engine_result": {
+            "risk_score": 0.0,
+            "risk_level": "LOW",
+            "prediction": "USUAL",
+            "triggered_rules": []
+          }
+        },
+        "missing_investigation_information": [
+          "Destination account C9000013 has no prior historical transaction records in Fraud.csv.",
+          "Sender account C1000009 has no prior historical transaction records in Fraud.csv."
+        ],
+        "supporting_evidence": [
+          {
+            "step": 1,
+            "nameorig": "C1000009",
+            "namedest": "C9000013",
+            "amount": 3380.97,
+            "type": "CASH_IN",
+            "evidence_category": "Triggering Transaction",
+            "reason": "Initial transaction flagged by unified risk engine for investigation"
+          }
+        ],
+        "contradicting_evidence": []
+      }
+    }
+  },
+  "FG-2026-0003": {
+    "case_id": "FG-2026-0003",
+    "created_at": "2026-11-28T15:13:39",
+    "decision": "Inconclusive",
+    "decision_recorded_at": "2026-11-28T16:11:20",
+    "summary": {
+      "triggering_sender": "C1000009",
+      "triggering_destination": "C9000013",
+      "triggering_amount": 3380.97,
+      "triggering_type": "CASH_IN",
+      "triggering_step": 1,
+      "risk_score": 50,
+      "risk_level": "MEDIUM",
+      "connected_accounts": [],
+      "suspicious_patterns": 0
+    },
+    "investigation": {
+      "triggering_transaction": [
+        {
+          "step": 1,
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "unified_risk_score": 50,
+          "unified_risk_level": "MEDIUM",
+          "random_forest_result": null,
+          "isolation_forest_result": null,
+          "rule_engine_result": null
+        }
+      ],
+      "associated_activity": [],
+      "connected_accounts": [],
+      "suspicious_sequences": [],
+      "evidence": [
+        {
+          "step": 1,
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "evidence_category": "Triggering Transaction",
+          "reason": "Initial transaction flagged by unified risk engine for investigation"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "transaction": "C1000009 \u2192 C9000013",
+          "nameorig": "C1000009",
+          "namedest": "C9000013",
+          "amount": 3380.97,
+          "type": "CASH_IN",
+          "event": "Triggering transfer: C1000009 -> C9000013",
+          "evidence_category": "Triggering Transaction"
+        }
+      ],
+      "evidence_classification": {
+        "confirmed_facts": {
+          "transaction_records": [
+            {
+              "step": 1,
+              "nameorig": "C1000009",
+              "namedest": "C9000013",
+              "amount": 3380.97,
+              "type": "CASH_IN",
+              "evidence_category": "Triggering Transaction",
+              "reason": "Initial transaction flagged by unified risk engine for investigation"
+            }
+          ],
+          "account_ids": [
+            "C9000013",
+            "C1000009"
+          ],
+          "transaction_amounts": {
+            "triggering_amount": 3380.97,
+            "total_associated_amount": 0,
+            "total_evidence_amount": 3380.97
+          },
+          "transaction_steps": [
+            1
+          ]
+        },
+        "detected_patterns": {
+          "rapid_fund_forwarding": [],
+          "multiple_incoming_transfers": [],
+          "fund_splitting": [],
+          "repeated_transfers": [],
+          "all_patterns": []
+        },
+        "risk_indicators": {
+          "unified_risk_score": 50,
+          "unified_risk_level": "MEDIUM",
+          "random_forest_prediction": null,
+          "isolation_forest_prediction": null,
+          "rule_engine_result": null
+        },
+        "missing_investigation_information": [
+          "Destination account C9000013 has no prior historical transaction records in Fraud.csv.",
+          "Sender account C1000009 has no prior historical transaction records in Fraud.csv."
+        ],
+        "supporting_evidence": [
+          {
+            "step": 1,
+            "nameorig": "C1000009",
+            "namedest": "C9000013",
+            "amount": 3380.97,
+            "type": "CASH_IN",
+            "evidence_category": "Triggering Transaction",
+            "reason": "Initial transaction flagged by unified risk engine for investigation"
+          }
+        ],
+        "contradicting_evidence": []
+      }
+    }
+  },
+  "FG-2026-0004": {
+    "case_id": "FG-2026-0004",
+    "created_at": "2026-11-28T15:56:41",
+    "decision": "Legitimate",
+    "decision_recorded_at": "2026-11-28T15:57:10",
+    "summary": {
+      "triggering_sender": "C513790493",
+      "triggering_destination": "C1100871710",
+      "triggering_amount": 69448.93,
+      "triggering_type": "CASH_OUT",
+      "triggering_step": 8,
+      "risk_score": 29.22,
+      "risk_level": "LOW",
+      "connected_accounts": [
+        "C1166411363",
+        "C1627885365",
+        "C2108925690",
+        "C688200937",
+        "C926514454",
+        "C1581970244",
+        "C1191869417",
+        "C1699069109",
+        "C861773630",
+        "C1669353331",
+        "C1528310156",
+        "C1425700732",
+        "C1289741566",
+        "C353035659",
+        "C645044383",
+        "C1034061838",
+        "C142068620",
+        "C1986418536",
+        "C1108563968",
+        "C1854276835",
+        "C293070958",
+        "C462472789",
+        "C1911448384",
+        "C1070105146",
+        "C549804220",
+        "C89874305",
+        "C1482912656",
+        "C355572394",
+        "C134517018",
+        "C1875275559",
+        "C1753396889",
+        "C1863979754",
+        "C492156454",
+        "C851184463",
+        "C1562773081"
+      ],
+      "suspicious_patterns": 4
+    },
+    "investigation": {
+      "triggering_transaction": [
+        {
+          "step": 8,
+          "nameorig": "C513790493",
+          "namedest": "C1100871710",
+          "amount": 69448.93,
+          "type": "CASH_OUT",
+          "unified_risk_score": 29.22,
+          "unified_risk_level": "LOW",
+          "random_forest_result": {
+            "risk_score": 0,
+            "prediction": "USUAL"
+          },
+          "isolation_forest_result": {
+            "risk_score": 2.66,
+            "prediction": "USUAL"
+          },
+          "rule_engine_result": {
+            "risk_score": 85,
+            "risk_level": "CRITICAL",
+            "prediction": "UNUSUAL",
+            "triggered_rules": [
+              "UNUSUALLY_HIGH_AMOUNT",
+              "NEW_DESTINATION",
+              "HIGH_BALANCE_UTILIZATION"
+            ]
+          }
+        }
+      ],
+      "associated_activity": [
+        {
+          "step": 8,
+          "nameorig": "C513790493",
+          "namedest": "C1100871710",
+          "amount": 69448.93
+        },
+        {
+          "step": 8,
+          "nameorig": "C1166411363",
+          "namedest": "C1100871710",
+          "amount": 227307.05
+        },
+        {
+          "step": 8,
+          "nameorig": "C1627885365",
+          "namedest": "C1100871710",
+          "amount": 59996.97
+        },
+        {
+          "step": 8,
+          "nameorig": "C2108925690",
+          "namedest": "C1100871710",
+          "amount": 72148.21
+        },
+        {
+          "step": 9,
+          "nameorig": "C688200937",
+          "namedest": "C1100871710",
+          "amount": 1133.8
+        },
+        {
+          "step": 10,
+          "nameorig": "C926514454",
+          "namedest": "C1100871710",
+          "amount": 107291.12
+        },
+        {
+          "step": 10,
+          "nameorig": "C1581970244",
+          "namedest": "C1100871710",
+          "amount": 56968.64
+        },
+        {
+          "step": 10,
+          "nameorig": "C1191869417",
+          "namedest": "C1100871710",
+          "amount": 97098.23
+        },
+        {
+          "step": 10,
+          "nameorig": "C1699069109",
+          "namedest": "C1100871710",
+          "amount": 3314.51
+        },
+        {
+          "step": 11,
+          "nameorig": "C861773630",
+          "namedest": "C1100871710",
+          "amount": 167958.1
+        },
+        {
+          "step": 11,
+          "nameorig": "C1669353331",
+          "namedest": "C1100871710",
+          "amount": 250845.14
+        },
+        {
+          "step": 12,
+          "nameorig": "C1528310156",
+          "namedest": "C1100871710",
+          "amount": 54526.52
+        },
+        {
+          "step": 15,
+          "nameorig": "C1100871710",
+          "namedest": "C1562773081",
+          "amount": 20438.88
+        },
+        {
+          "step": 34,
+          "nameorig": "C1425700732",
+          "namedest": "C1100871710",
+          "amount": 112589.23
+        },
+        {
+          "step": 39,
+          "nameorig": "C1289741566",
+          "namedest": "C1100871710",
+          "amount": 449922.85
+        },
+        {
+          "step": 40,
+          "nameorig": "C353035659",
+          "namedest": "C1100871710",
+          "amount": 132997.82
+        },
+        {
+          "step": 41,
+          "nameorig": "C645044383",
+          "namedest": "C1100871710",
+          "amount": 358880
+        },
+        {
+          "step": 42,
+          "nameorig": "C1034061838",
+          "namedest": "C1100871710",
+          "amount": 557854.63
+        },
+        {
+          "step": 48,
+          "nameorig": "C142068620",
+          "namedest": "C1100871710",
+          "amount": 1094299.97
+        },
+        {
+          "step": 131,
+          "nameorig": "C1986418536",
+          "namedest": "C1100871710",
+          "amount": 85803.3
+        },
+        {
+          "step": 133,
+          "nameorig": "C1108563968",
+          "namedest": "C1100871710",
+          "amount": 303961.77
+        },
+        {
+          "step": 136,
+          "nameorig": "C1854276835",
+          "namedest": "C1100871710",
+          "amount": 598019.74
+        },
+        {
+          "step": 156,
+          "nameorig": "C293070958",
+          "namedest": "C1100871710",
+          "amount": 80107.05
+        },
+        {
+          "step": 162,
+          "nameorig": "C462472789",
+          "namedest": "C1100871710",
+          "amount": 147812.52
+        },
+        {
+          "step": 162,
+          "nameorig": "C1911448384",
+          "namedest": "C1100871710",
+          "amount": 526051.15
+        },
+        {
+          "step": 206,
+          "nameorig": "C1070105146",
+          "namedest": "C1100871710",
+          "amount": 43363.17
+        },
+        {
+          "step": 211,
+          "nameorig": "C549804220",
+          "namedest": "C1100871710",
+          "amount": 168770.95
+        },
+        {
+          "step": 236,
+          "nameorig": "C89874305",
+          "namedest": "C1100871710",
+          "amount": 2500842.53
+        },
+        {
+          "step": 253,
+          "nameorig": "C1482912656",
+          "namedest": "C1100871710",
+          "amount": 197252.42
+        },
+        {
+          "step": 260,
+          "nameorig": "C355572394",
+          "namedest": "C1100871710",
+          "amount": 296609.1
+        },
+        {
+          "step": 280,
+          "nameorig": "C134517018",
+          "namedest": "C1100871710",
+          "amount": 63939.58
+        },
+        {
+          "step": 281,
+          "nameorig": "C1875275559",
+          "namedest": "C1100871710",
+          "amount": 25032.77
+        },
+        {
+          "step": 286,
+          "nameorig": "C1753396889",
+          "namedest": "C1100871710",
+          "amount": 3766061.19
+        },
+        {
+          "step": 357,
+          "nameorig": "C1863979754",
+          "namedest": "C1100871710",
+          "amount": 382343.84
+        },
+        {
+          "step": 370,
+          "nameorig": "C492156454",
+          "namedest": "C1100871710",
+          "amount": 560790.9
+        },
+        {
+          "step": 402,
+          "nameorig": "C851184463",
+          "namedest": "C1100871710",
+          "amount": 5631151.53
+        }
+      ],
+      "connected_accounts": [
+        "C1166411363",
+        "C1627885365",
+        "C2108925690",
+        "C688200937",
+        "C926514454",
+        "C1581970244",
+        "C1191869417",
+        "C1699069109",
+        "C861773630",
+        "C1669353331",
+        "C1528310156",
+        "C1425700732",
+        "C1289741566",
+        "C353035659",
+        "C645044383",
+        "C1034061838",
+        "C142068620",
+        "C1986418536",
+        "C1108563968",
+        "C1854276835",
+        "C293070958",
+        "C462472789",
+        "C1911448384",
+        "C1070105146",
+        "C549804220",
+        "C89874305",
+        "C1482912656",
+        "C355572394",
+        "C134517018",
+        "C1875275559",
+        "C1753396889",
+        "C1863979754",
+        "C492156454",
+        "C851184463",
+        "C1562773081"
+      ],
+      "suspicious_sequences": [
+        {
+          "pattern": "Multiple Incoming Transfers",
+          "account": "C1100871710",
+          "step": 8,
+          "transaction_count": 4,
+          "total_amount": 428901.16,
+          "details": "Account C1100871710 received 4 incoming transfers from 4 distinct sender(s) totaling 428,901.16 at step 8."
+        },
+        {
+          "pattern": "Multiple Incoming Transfers",
+          "account": "C1100871710",
+          "step": 10,
+          "transaction_count": 4,
+          "total_amount": 264672.5,
+          "details": "Account C1100871710 received 4 incoming transfers from 4 distinct sender(s) totaling 264,672.50 at step 10."
+        },
+        {
+          "pattern": "Multiple Incoming Transfers",
+          "account": "C1100871710",
+          "step": 11,
+          "transaction_count": 2,
+          "total_amount": 418803.24,
+          "details": "Account C1100871710 received 2 incoming transfers from 2 distinct sender(s) totaling 418,803.24 at step 11."
+        },
+        {
+          "pattern": "Multiple Incoming Transfers",
+          "account": "C1100871710",
+          "step": 162,
+          "transaction_count": 2,
+          "total_amount": 673863.67,
+          "details": "Account C1100871710 received 2 incoming transfers from 2 distinct sender(s) totaling 673,863.67 at step 162."
+        }
+      ],
+      "evidence": [
+        {
+          "step": 8,
+          "nameorig": "C513790493",
+          "namedest": "C1100871710",
+          "amount": 69448.93,
+          "type": "CASH_OUT",
+          "evidence_category": "Triggering Transaction",
+          "reason": "Initial transaction flagged by unified risk engine for investigation"
+        },
+        {
+          "step": 8,
+          "nameorig": "C2108925690",
+          "namedest": "C1100871710",
+          "amount": 72148.21,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 10,
+          "nameorig": "C926514454",
+          "namedest": "C1100871710",
+          "amount": 107291.12,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 10,
+          "nameorig": "C1581970244",
+          "namedest": "C1100871710",
+          "amount": 56968.64,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 162,
+          "nameorig": "C462472789",
+          "namedest": "C1100871710",
+          "amount": 147812.52,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 162,
+          "nameorig": "C1911448384",
+          "namedest": "C1100871710",
+          "amount": 526051.15,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 11,
+          "nameorig": "C1669353331",
+          "namedest": "C1100871710",
+          "amount": 250845.14,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 11,
+          "nameorig": "C861773630",
+          "namedest": "C1100871710",
+          "amount": 167958.1,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 8,
+          "nameorig": "C1627885365",
+          "namedest": "C1100871710",
+          "amount": 59996.97,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 10,
+          "nameorig": "C1699069109",
+          "namedest": "C1100871710",
+          "amount": 3314.51,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 8,
+          "nameorig": "C1166411363",
+          "namedest": "C1100871710",
+          "amount": 227307.05,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 10,
+          "nameorig": "C1191869417",
+          "namedest": "C1100871710",
+          "amount": 97098.23,
+          "type": null,
+          "evidence_category": "Suspicious Sequence Record",
+          "reason": "Transaction forms part of detected suspicious sequence pattern"
+        },
+        {
+          "step": 41,
+          "nameorig": "C645044383",
+          "namedest": "C1100871710",
+          "amount": 358880,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 42,
+          "nameorig": "C1034061838",
+          "namedest": "C1100871710",
+          "amount": 557854.63,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 48,
+          "nameorig": "C142068620",
+          "namedest": "C1100871710",
+          "amount": 1094299.97,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 131,
+          "nameorig": "C1986418536",
+          "namedest": "C1100871710",
+          "amount": 85803.3,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 9,
+          "nameorig": "C688200937",
+          "namedest": "C1100871710",
+          "amount": 1133.8,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 12,
+          "nameorig": "C1528310156",
+          "namedest": "C1100871710",
+          "amount": 54526.52,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 34,
+          "nameorig": "C1425700732",
+          "namedest": "C1100871710",
+          "amount": 112589.23,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 39,
+          "nameorig": "C1289741566",
+          "namedest": "C1100871710",
+          "amount": 449922.85,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 40,
+          "nameorig": "C353035659",
+          "namedest": "C1100871710",
+          "amount": 132997.82,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 281,
+          "nameorig": "C1875275559",
+          "namedest": "C1100871710",
+          "amount": 25032.77,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 280,
+          "nameorig": "C134517018",
+          "namedest": "C1100871710",
+          "amount": 63939.58,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 260,
+          "nameorig": "C355572394",
+          "namedest": "C1100871710",
+          "amount": 296609.1,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 253,
+          "nameorig": "C1482912656",
+          "namedest": "C1100871710",
+          "amount": 197252.42,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 236,
+          "nameorig": "C89874305",
+          "namedest": "C1100871710",
+          "amount": 2500842.53,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 211,
+          "nameorig": "C549804220",
+          "namedest": "C1100871710",
+          "amount": 168770.95,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 206,
+          "nameorig": "C1070105146",
+          "namedest": "C1100871710",
+          "amount": 43363.17,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 156,
+          "nameorig": "C293070958",
+          "namedest": "C1100871710",
+          "amount": 80107.05,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 136,
+          "nameorig": "C1854276835",
+          "namedest": "C1100871710",
+          "amount": 598019.74,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 133,
+          "nameorig": "C1108563968",
+          "namedest": "C1100871710",
+          "amount": 303961.77,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 370,
+          "nameorig": "C492156454",
+          "namedest": "C1100871710",
+          "amount": 560790.9,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 402,
+          "nameorig": "C851184463",
+          "namedest": "C1100871710",
+          "amount": 5631151.53,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 357,
+          "nameorig": "C1863979754",
+          "namedest": "C1100871710",
+          "amount": 382343.84,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 286,
+          "nameorig": "C1753396889",
+          "namedest": "C1100871710",
+          "amount": 3766061.19,
+          "type": null,
+          "evidence_category": "Relevant Incoming",
+          "reason": "Incoming transfer to target destination account C1100871710"
+        },
+        {
+          "step": 15,
+          "nameorig": "C1100871710",
+          "namedest": "C1562773081",
+          "amount": 20438.88,
+          "type": null,
+          "evidence_category": "Relevant Outgoing",
+          "reason": "Outgoing transfer from target destination account C1100871710"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 8,
+          "transaction": "C513790493 \u2192 C1100871710",
+          "nameorig": "C513790493",
+          "namedest": "C1100871710",
+          "amount": 69448.93,
+          "type": "CASH_OUT",
+          "event": "Triggering transfer: C513790493 -> C1100871710",
+          "evidence_category": "Triggering Transaction"
+        },
+        {
+          "step": 8,
+          "transaction": "C2108925690 \u2192 C1100871710",
+          "nameorig": "C2108925690",
+          "namedest": "C1100871710",
+          "amount": 72148.21,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 8,
+          "transaction": "C1166411363 \u2192 C1100871710",
+          "nameorig": "C1166411363",
+          "namedest": "C1100871710",
+          "amount": 227307.05,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 8,
+          "transaction": "C1627885365 \u2192 C1100871710",
+          "nameorig": "C1627885365",
+          "namedest": "C1100871710",
+          "amount": 59996.97,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 9,
+          "transaction": "C688200937 \u2192 C1100871710",
+          "nameorig": "C688200937",
+          "namedest": "C1100871710",
+          "amount": 1133.8,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 10,
+          "transaction": "C1191869417 \u2192 C1100871710",
+          "nameorig": "C1191869417",
+          "namedest": "C1100871710",
+          "amount": 97098.23,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 10,
+          "transaction": "C926514454 \u2192 C1100871710",
+          "nameorig": "C926514454",
+          "namedest": "C1100871710",
+          "amount": 107291.12,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 10,
+          "transaction": "C1699069109 \u2192 C1100871710",
+          "nameorig": "C1699069109",
+          "namedest": "C1100871710",
+          "amount": 3314.51,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 10,
+          "transaction": "C1581970244 \u2192 C1100871710",
+          "nameorig": "C1581970244",
+          "namedest": "C1100871710",
+          "amount": 56968.64,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 11,
+          "transaction": "C1669353331 \u2192 C1100871710",
+          "nameorig": "C1669353331",
+          "namedest": "C1100871710",
+          "amount": 250845.14,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 11,
+          "transaction": "C861773630 \u2192 C1100871710",
+          "nameorig": "C861773630",
+          "namedest": "C1100871710",
+          "amount": 167958.1,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 12,
+          "transaction": "C1528310156 \u2192 C1100871710",
+          "nameorig": "C1528310156",
+          "namedest": "C1100871710",
+          "amount": 54526.52,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 15,
+          "transaction": "C1100871710 \u2192 C1562773081",
+          "nameorig": "C1100871710",
+          "namedest": "C1562773081",
+          "amount": 20438.88,
+          "type": null,
+          "event": "Outgoing transfer from destination C1100871710",
+          "evidence_category": "Relevant Outgoing"
+        },
+        {
+          "step": 34,
+          "transaction": "C1425700732 \u2192 C1100871710",
+          "nameorig": "C1425700732",
+          "namedest": "C1100871710",
+          "amount": 112589.23,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 39,
+          "transaction": "C1289741566 \u2192 C1100871710",
+          "nameorig": "C1289741566",
+          "namedest": "C1100871710",
+          "amount": 449922.85,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 40,
+          "transaction": "C353035659 \u2192 C1100871710",
+          "nameorig": "C353035659",
+          "namedest": "C1100871710",
+          "amount": 132997.82,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 41,
+          "transaction": "C645044383 \u2192 C1100871710",
+          "nameorig": "C645044383",
+          "namedest": "C1100871710",
+          "amount": 358880,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 42,
+          "transaction": "C1034061838 \u2192 C1100871710",
+          "nameorig": "C1034061838",
+          "namedest": "C1100871710",
+          "amount": 557854.63,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 48,
+          "transaction": "C142068620 \u2192 C1100871710",
+          "nameorig": "C142068620",
+          "namedest": "C1100871710",
+          "amount": 1094299.97,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 131,
+          "transaction": "C1986418536 \u2192 C1100871710",
+          "nameorig": "C1986418536",
+          "namedest": "C1100871710",
+          "amount": 85803.3,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 133,
+          "transaction": "C1108563968 \u2192 C1100871710",
+          "nameorig": "C1108563968",
+          "namedest": "C1100871710",
+          "amount": 303961.77,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 136,
+          "transaction": "C1854276835 \u2192 C1100871710",
+          "nameorig": "C1854276835",
+          "namedest": "C1100871710",
+          "amount": 598019.74,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 156,
+          "transaction": "C293070958 \u2192 C1100871710",
+          "nameorig": "C293070958",
+          "namedest": "C1100871710",
+          "amount": 80107.05,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 162,
+          "transaction": "C1911448384 \u2192 C1100871710",
+          "nameorig": "C1911448384",
+          "namedest": "C1100871710",
+          "amount": 526051.15,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 162,
+          "transaction": "C462472789 \u2192 C1100871710",
+          "nameorig": "C462472789",
+          "namedest": "C1100871710",
+          "amount": 147812.52,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Suspicious Sequence Record"
+        },
+        {
+          "step": 206,
+          "transaction": "C1070105146 \u2192 C1100871710",
+          "nameorig": "C1070105146",
+          "namedest": "C1100871710",
+          "amount": 43363.17,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 211,
+          "transaction": "C549804220 \u2192 C1100871710",
+          "nameorig": "C549804220",
+          "namedest": "C1100871710",
+          "amount": 168770.95,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 236,
+          "transaction": "C89874305 \u2192 C1100871710",
+          "nameorig": "C89874305",
+          "namedest": "C1100871710",
+          "amount": 2500842.53,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 253,
+          "transaction": "C1482912656 \u2192 C1100871710",
+          "nameorig": "C1482912656",
+          "namedest": "C1100871710",
+          "amount": 197252.42,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 260,
+          "transaction": "C355572394 \u2192 C1100871710",
+          "nameorig": "C355572394",
+          "namedest": "C1100871710",
+          "amount": 296609.1,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 280,
+          "transaction": "C134517018 \u2192 C1100871710",
+          "nameorig": "C134517018",
+          "namedest": "C1100871710",
+          "amount": 63939.58,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 281,
+          "transaction": "C1875275559 \u2192 C1100871710",
+          "nameorig": "C1875275559",
+          "namedest": "C1100871710",
+          "amount": 25032.77,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 286,
+          "transaction": "C1753396889 \u2192 C1100871710",
+          "nameorig": "C1753396889",
+          "namedest": "C1100871710",
+          "amount": 3766061.19,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 357,
+          "transaction": "C1863979754 \u2192 C1100871710",
+          "nameorig": "C1863979754",
+          "namedest": "C1100871710",
+          "amount": 382343.84,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 370,
+          "transaction": "C492156454 \u2192 C1100871710",
+          "nameorig": "C492156454",
+          "namedest": "C1100871710",
+          "amount": 560790.9,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        },
+        {
+          "step": 402,
+          "transaction": "C851184463 \u2192 C1100871710",
+          "nameorig": "C851184463",
+          "namedest": "C1100871710",
+          "amount": 5631151.53,
+          "type": null,
+          "event": "Incoming transfer to destination C1100871710",
+          "evidence_category": "Relevant Incoming"
+        }
+      ],
+      "evidence_classification": {
+        "confirmed_facts": {
+          "transaction_records": [
+            {
+              "step": 8,
+              "nameorig": "C513790493",
+              "namedest": "C1100871710",
+              "amount": 69448.93,
+              "type": "CASH_OUT",
+              "evidence_category": "Triggering Transaction",
+              "reason": "Initial transaction flagged by unified risk engine for investigation"
+            },
+            {
+              "step": 8,
+              "nameorig": "C2108925690",
+              "namedest": "C1100871710",
+              "amount": 72148.21,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 10,
+              "nameorig": "C926514454",
+              "namedest": "C1100871710",
+              "amount": 107291.12,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 10,
+              "nameorig": "C1581970244",
+              "namedest": "C1100871710",
+              "amount": 56968.64,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 162,
+              "nameorig": "C462472789",
+              "namedest": "C1100871710",
+              "amount": 147812.52,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 162,
+              "nameorig": "C1911448384",
+              "namedest": "C1100871710",
+              "amount": 526051.15,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 11,
+              "nameorig": "C1669353331",
+              "namedest": "C1100871710",
+              "amount": 250845.14,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 11,
+              "nameorig": "C861773630",
+              "namedest": "C1100871710",
+              "amount": 167958.1,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 8,
+              "nameorig": "C1627885365",
+              "namedest": "C1100871710",
+              "amount": 59996.97,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 10,
+              "nameorig": "C1699069109",
+              "namedest": "C1100871710",
+              "amount": 3314.51,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 8,
+              "nameorig": "C1166411363",
+              "namedest": "C1100871710",
+              "amount": 227307.05,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 10,
+              "nameorig": "C1191869417",
+              "namedest": "C1100871710",
+              "amount": 97098.23,
+              "type": null,
+              "evidence_category": "Suspicious Sequence Record",
+              "reason": "Transaction forms part of detected suspicious sequence pattern"
+            },
+            {
+              "step": 41,
+              "nameorig": "C645044383",
+              "namedest": "C1100871710",
+              "amount": 358880,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 42,
+              "nameorig": "C1034061838",
+              "namedest": "C1100871710",
+              "amount": 557854.63,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 48,
+              "nameorig": "C142068620",
+              "namedest": "C1100871710",
+              "amount": 1094299.97,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 131,
+              "nameorig": "C1986418536",
+              "namedest": "C1100871710",
+              "amount": 85803.3,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 9,
+              "nameorig": "C688200937",
+              "namedest": "C1100871710",
+              "amount": 1133.8,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 12,
+              "nameorig": "C1528310156",
+              "namedest": "C1100871710",
+              "amount": 54526.52,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 34,
+              "nameorig": "C1425700732",
+              "namedest": "C1100871710",
+              "amount": 112589.23,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 39,
+              "nameorig": "C1289741566",
+              "namedest": "C1100871710",
+              "amount": 449922.85,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 40,
+              "nameorig": "C353035659",
+              "namedest": "C1100871710",
+              "amount": 132997.82,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 281,
+              "nameorig": "C1875275559",
+              "namedest": "C1100871710",
+              "amount": 25032.77,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 280,
+              "nameorig": "C134517018",
+              "namedest": "C1100871710",
+              "amount": 63939.58,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 260,
+              "nameorig": "C355572394",
+              "namedest": "C1100871710",
+              "amount": 296609.1,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 253,
+              "nameorig": "C1482912656",
+              "namedest": "C1100871710",
+              "amount": 197252.42,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 236,
+              "nameorig": "C89874305",
+              "namedest": "C1100871710",
+              "amount": 2500842.53,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 211,
+              "nameorig": "C549804220",
+              "namedest": "C1100871710",
+              "amount": 168770.95,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 206,
+              "nameorig": "C1070105146",
+              "namedest": "C1100871710",
+              "amount": 43363.17,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 156,
+              "nameorig": "C293070958",
+              "namedest": "C1100871710",
+              "amount": 80107.05,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 136,
+              "nameorig": "C1854276835",
+              "namedest": "C1100871710",
+              "amount": 598019.74,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 133,
+              "nameorig": "C1108563968",
+              "namedest": "C1100871710",
+              "amount": 303961.77,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 370,
+              "nameorig": "C492156454",
+              "namedest": "C1100871710",
+              "amount": 560790.9,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 402,
+              "nameorig": "C851184463",
+              "namedest": "C1100871710",
+              "amount": 5631151.53,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 357,
+              "nameorig": "C1863979754",
+              "namedest": "C1100871710",
+              "amount": 382343.84,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 286,
+              "nameorig": "C1753396889",
+              "namedest": "C1100871710",
+              "amount": 3766061.19,
+              "type": null,
+              "evidence_category": "Relevant Incoming",
+              "reason": "Incoming transfer to target destination account C1100871710"
+            },
+            {
+              "step": 15,
+              "nameorig": "C1100871710",
+              "namedest": "C1562773081",
+              "amount": 20438.88,
+              "type": null,
+              "evidence_category": "Relevant Outgoing",
+              "reason": "Outgoing transfer from target destination account C1100871710"
+            }
+          ],
+          "account_ids": [
+            "C688200937",
+            "C492156454",
+            "C1911448384",
+            "C1986418536",
+            "C1627885365",
+            "C513790493",
+            "C926514454",
+            "C1070105146",
+            "C1875275559",
+            "C2108925690",
+            "C1699069109",
+            "C1528310156",
+            "C1100871710",
+            "C1425700732",
+            "C134517018",
+            "C1191869417",
+            "C89874305",
+            "C1289741566",
+            "C1581970244",
+            "C1863979754",
+            "C462472789",
+            "C293070958",
+            "C549804220",
+            "C1669353331",
+            "C142068620",
+            "C1034061838",
+            "C645044383",
+            "C861773630",
+            "C353035659",
+            "C1482912656",
+            "C1753396889",
+            "C851184463",
+            "C1166411363",
+            "C1108563968",
+            "C355572394",
+            "C1562773081",
+            "C1854276835"
+          ],
+          "transaction_amounts": {
+            "triggering_amount": 69448.93,
+            "total_associated_amount": 19272934.11,
+            "total_evidence_amount": 19272934.11
+          },
+          "transaction_steps": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            34,
+            39,
+            40,
+            41,
+            42,
+            48,
+            131,
+            133,
+            136,
+            156,
+            162,
+            206,
+            211,
+            236,
+            253,
+            260,
+            280,
+            281,
+            286,
+            357,
+            370,
+            402
+          ]
+        },
+        "detected_patterns": {
+          "rapid_fund_forwarding": [],
+          "multiple_incoming_transfers": [
+            {
+              "pattern": "Multiple Incoming Transfers",
+              "account": "C1100871710",
+              "step": 8,
+              "transaction_count": 4,
+              "total_amount": 428901.16,
+              "details": "Account C1100871710 received 4 incoming transfers from 4 distinct sender(s) totaling 428,901.16 at step 8."
+            },
+            {
+              "pattern": "Multiple Incoming Transfers",
+              "account": "C1100871710",
+              "step": 10,
+              "transaction_count": 4,
+              "total_amount": 264672.5,
+              "details": "Account C1100871710 received 4 incoming transfers from 4 distinct sender(s) totaling 264,672.50 at step 10."
+            },
+            {
+              "pattern": "Multiple Incoming Transfers",
+              "account": "C1100871710",
+              "step": 11,
+              "transaction_count": 2,
+              "total_amount": 418803.24,
+              "details": "Account C1100871710 received 2 incoming transfers from 2 distinct sender(s) totaling 418,803.24 at step 11."
+            },
+            {
+              "pattern": "Multiple Incoming Transfers",
+              "account": "C1100871710",
+              "step": 162,
+              "transaction_count": 2,
+              "total_amount": 673863.67,
+              "details": "Account C1100871710 received 2 incoming transfers from 2 distinct sender(s) totaling 673,863.67 at step 162."
+            }
+          ],
+          "fund_splitting": [],
+          "repeated_transfers": [],
+          "all_patterns": [
+            {
+              "pattern": "Multiple Incoming Transfers",
+              "account": "C1100871710",
+              "step": 8,
+              "transaction_count": 4,
+              "total_amount": 428901.16,
+              "details": "Account C1100871710 received 4 incoming transfers from 4 distinct sender(s) totaling 428,901.16 at step 8."
+            },
+            {
+              "pattern": "Multiple Incoming Transfers",
+              "account": "C1100871710",
+              "step": 10,
+              "transaction_count": 4,
+              "total_amount": 264672.5,
+              "details": "Account C1100871710 received 4 incoming transfers from 4 distinct sender(s) totaling 264,672.50 at step 10."
+            },
+            {
+              "pattern": "Multiple Incoming Transfers",
+              "account": "C1100871710",
+              "step": 11,
+              "transaction_count": 2,
+              "total_amount": 418803.24,
+              "details": "Account C1100871710 received 2 incoming transfers from 2 distinct sender(s) totaling 418,803.24 at step 11."
+            },
+            {
+              "pattern": "Multiple Incoming Transfers",
+              "account": "C1100871710",
+              "step": 162,
+              "transaction_count": 2,
+              "total_amount": 673863.67,
+              "details": "Account C1100871710 received 2 incoming transfers from 2 distinct sender(s) totaling 673,863.67 at step 162."
+            }
+          ]
+        },
+        "risk_indicators": {
+          "unified_risk_score": 29.22,
+          "unified_risk_level": "LOW",
+          "random_forest_prediction": {
+            "risk_score": 0,
+            "prediction": "USUAL"
+          },
+          "isolation_forest_prediction": {
+            "risk_score": 2.66,
+            "prediction": "USUAL"
+          },
+          "rule_engine_result": {
+            "risk_score": 85,
+            "risk_level": "CRITICAL",
+            "prediction": "UNUSUAL",
+            "triggered_rules": [
+              "UNUSUALLY_HIGH_AMOUNT",
+              "NEW_DESTINATION",
+              "HIGH_BALANCE_UTILIZATION"
+            ]
+          }
+        },
+        "missing_investigation_information": [],
+        "supporting_evidence": [
+          {
+            "step": 8,
+            "nameorig": "C513790493",
+            "namedest": "C1100871710",
+            "amount": 69448.93,
+            "type": "CASH_OUT",
+            "evidence_category": "Triggering Transaction",
+            "reason": "Initial transaction flagged by unified risk engine for investigation"
+          },
+          {
+            "step": 8,
+            "nameorig": "C2108925690",
+            "namedest": "C1100871710",
+            "amount": 72148.21,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 10,
+            "nameorig": "C926514454",
+            "namedest": "C1100871710",
+            "amount": 107291.12,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 10,
+            "nameorig": "C1581970244",
+            "namedest": "C1100871710",
+            "amount": 56968.64,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 162,
+            "nameorig": "C462472789",
+            "namedest": "C1100871710",
+            "amount": 147812.52,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 162,
+            "nameorig": "C1911448384",
+            "namedest": "C1100871710",
+            "amount": 526051.15,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 11,
+            "nameorig": "C1669353331",
+            "namedest": "C1100871710",
+            "amount": 250845.14,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 11,
+            "nameorig": "C861773630",
+            "namedest": "C1100871710",
+            "amount": 167958.1,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 8,
+            "nameorig": "C1627885365",
+            "namedest": "C1100871710",
+            "amount": 59996.97,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 10,
+            "nameorig": "C1699069109",
+            "namedest": "C1100871710",
+            "amount": 3314.51,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 8,
+            "nameorig": "C1166411363",
+            "namedest": "C1100871710",
+            "amount": 227307.05,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 10,
+            "nameorig": "C1191869417",
+            "namedest": "C1100871710",
+            "amount": 97098.23,
+            "type": null,
+            "evidence_category": "Suspicious Sequence Record",
+            "reason": "Transaction forms part of detected suspicious sequence pattern"
+          },
+          {
+            "step": 41,
+            "nameorig": "C645044383",
+            "namedest": "C1100871710",
+            "amount": 358880,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 42,
+            "nameorig": "C1034061838",
+            "namedest": "C1100871710",
+            "amount": 557854.63,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 48,
+            "nameorig": "C142068620",
+            "namedest": "C1100871710",
+            "amount": 1094299.97,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 131,
+            "nameorig": "C1986418536",
+            "namedest": "C1100871710",
+            "amount": 85803.3,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 9,
+            "nameorig": "C688200937",
+            "namedest": "C1100871710",
+            "amount": 1133.8,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 12,
+            "nameorig": "C1528310156",
+            "namedest": "C1100871710",
+            "amount": 54526.52,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 34,
+            "nameorig": "C1425700732",
+            "namedest": "C1100871710",
+            "amount": 112589.23,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 39,
+            "nameorig": "C1289741566",
+            "namedest": "C1100871710",
+            "amount": 449922.85,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 40,
+            "nameorig": "C353035659",
+            "namedest": "C1100871710",
+            "amount": 132997.82,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 281,
+            "nameorig": "C1875275559",
+            "namedest": "C1100871710",
+            "amount": 25032.77,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 280,
+            "nameorig": "C134517018",
+            "namedest": "C1100871710",
+            "amount": 63939.58,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 260,
+            "nameorig": "C355572394",
+            "namedest": "C1100871710",
+            "amount": 296609.1,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 253,
+            "nameorig": "C1482912656",
+            "namedest": "C1100871710",
+            "amount": 197252.42,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 236,
+            "nameorig": "C89874305",
+            "namedest": "C1100871710",
+            "amount": 2500842.53,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 211,
+            "nameorig": "C549804220",
+            "namedest": "C1100871710",
+            "amount": 168770.95,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 206,
+            "nameorig": "C1070105146",
+            "namedest": "C1100871710",
+            "amount": 43363.17,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 156,
+            "nameorig": "C293070958",
+            "namedest": "C1100871710",
+            "amount": 80107.05,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 136,
+            "nameorig": "C1854276835",
+            "namedest": "C1100871710",
+            "amount": 598019.74,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 133,
+            "nameorig": "C1108563968",
+            "namedest": "C1100871710",
+            "amount": 303961.77,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 370,
+            "nameorig": "C492156454",
+            "namedest": "C1100871710",
+            "amount": 560790.9,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 402,
+            "nameorig": "C851184463",
+            "namedest": "C1100871710",
+            "amount": 5631151.53,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 357,
+            "nameorig": "C1863979754",
+            "namedest": "C1100871710",
+            "amount": 382343.84,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 286,
+            "nameorig": "C1753396889",
+            "namedest": "C1100871710",
+            "amount": 3766061.19,
+            "type": null,
+            "evidence_category": "Relevant Incoming",
+            "reason": "Incoming transfer to target destination account C1100871710"
+          },
+          {
+            "step": 15,
+            "nameorig": "C1100871710",
+            "namedest": "C1562773081",
+            "amount": 20438.88,
+            "type": null,
+            "evidence_category": "Relevant Outgoing",
+            "reason": "Outgoing transfer from target destination account C1100871710"
+          }
+        ],
+        "contradicting_evidence": []
+      }
+    }
   }
 }

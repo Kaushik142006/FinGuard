@@ -105,6 +105,37 @@ def _df_from_records(records: list[dict] | None) -> pd.DataFrame:
     return pd.DataFrame(records)
 
 
+def _summary_for_record(record: dict) -> dict:
+    """Return stored summary metadata, recovering legacy summaries from evidence."""
+    summary = dict(record.get("summary") or {})
+    investigation = record.get("investigation") or {}
+    trigger = investigation.get("triggering_transaction")
+    if isinstance(trigger, list):
+        trigger = trigger[0] if trigger else {}
+    elif isinstance(trigger, pd.DataFrame):
+        trigger = trigger.iloc[0].to_dict() if not trigger.empty else {}
+    elif not isinstance(trigger, dict):
+        trigger = {}
+
+    fields = {
+        "triggering_sender": "nameorig",
+        "triggering_destination": "namedest",
+        "triggering_amount": "amount",
+        "triggering_type": "type",
+        "triggering_step": "step",
+        "risk_score": "unified_risk_score",
+        "risk_level": "unified_risk_level",
+    }
+    for summary_key, trigger_key in fields.items():
+        if summary.get(summary_key) in (None, "") and trigger.get(trigger_key) is not None:
+            summary[summary_key] = trigger[trigger_key]
+    if not summary.get("connected_accounts"):
+        summary["connected_accounts"] = investigation.get("connected_accounts", [])
+    if not summary.get("suspicious_patterns"):
+        summary["suspicious_patterns"] = len(investigation.get("suspicious_sequences") or [])
+    return summary
+
+
 # ---------------------------------------------------------------------------
 # PERSISTENCE
 # ---------------------------------------------------------------------------
@@ -191,6 +222,15 @@ def create_case(investigation_result: dict) -> str:
         trig_step    = trig_row.get("step")
         risk_score   = trig_row.get("unified_risk_score")
         risk_level   = str(trig_row.get("unified_risk_level", ""))
+    elif isinstance(trig_df, list) and trig_df:
+        trig_row = trig_df[0]
+        trig_tx_id = str(trig_row.get("nameorig", ""))
+        trig_dest = str(trig_row.get("namedest", ""))
+        trig_amount = trig_row.get("amount")
+        trig_type = str(trig_row.get("type", ""))
+        trig_step = trig_row.get("step")
+        risk_score = trig_row.get("unified_risk_score")
+        risk_level = str(trig_row.get("unified_risk_level", ""))
     elif isinstance(trig_df, dict):
         trig_tx_id   = str(trig_df.get("nameorig", ""))
         trig_dest    = str(trig_df.get("namedest", ""))
@@ -277,7 +317,7 @@ def get_case_dashboard() -> pd.DataFrame:
 
     rows = []
     for case_id, record in cases.items():
-        s = record.get("summary", {})
+        s = _summary_for_record(record)
         connected = s.get("connected_accounts", [])
         rows.append({
             "case_id":                   case_id,
@@ -342,7 +382,7 @@ def get_case_details(case_id: str) -> dict:
         "created_at":              record.get("created_at", ""),
         "decision":                record.get("decision"),
         "decision_recorded_at":    record.get("decision_recorded_at"),
-        "summary":                 record.get("summary", {}),
+        "summary":                 _summary_for_record(record),
         # Reconstruct DataFrames from stored records
         "triggering_transaction":  _df_from_records(inv.get("triggering_transaction")),
         "associated_activity":     _df_from_records(inv.get("associated_activity")),
